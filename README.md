@@ -278,3 +278,48 @@ The project provides practical experience with:
 BS Software Engineering
 
 Sukkur IBA University
+
+## Lab 13 – Selenium UI Automation
+
+The repository includes a small browser-based GradeBook interface and Selenium WebDriver regression tests.
+
+### UI components
+
+- `src/webapp/templates/index.html` – student form, score form, validation messages and student table.
+- `src/webapp/server.js` – serves the interface and proxies `/students` requests to the API on the same origin.
+- `pages/student_page.js` – Page Object Model for the GradeBook page.
+- `tests/ui/test_ui_journeys.test.js` – four end-to-end Selenium journeys.
+- `docs/selenium-notes.md` – explicit-wait and fixed-sleep experiment notes.
+- `docs/lab13-node-selenium-testing.md` – Lab 13 implementation overview.
+
+### Install and run
+
+Install dependencies and ensure Chrome or Chromium is installed:
+
+```bash
+npm install
+npm test
+```
+
+Run only the Selenium UI tests:
+
+```bash
+npm run ui:test
+npm run ui:test:headless
+npm run ui:test:headed
+```
+
+Run the five-iteration explicit-wait versus fixed-sleep experiment (uses a one-second score API delay):
+
+```bash
+npm run ui:wait-experiment
+```
+
+The UI and API can also be started separately for manual inspection:
+
+```bash
+npm start
+npm run start:ui
+```
+
+The API listens on `http://127.0.0.1:3000` and the UI on `http://127.0.0.1:3001` by default. Set `API_BASE_URL` or `WEB_PORT` to override the UI server defaults.
