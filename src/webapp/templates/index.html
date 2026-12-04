@@ -34,7 +34,6 @@
       <button id="add-btn" type="submit">Add Student</button>
     </form>
   </section>
-
   <section aria-labelledby="add-score-heading">
     <h2 id="add-score-heading">Add Score</h2>
     <form id="score-form" novalidate>
@@ -47,17 +46,14 @@
       <button id="add-score-btn" type="submit">Add Score</button>
     </form>
   </section>
-
   <p id="message" role="status" aria-live="polite"></p>
-
   <h2>Students</h2>
   <table id="students-table">
     <thead><tr><th>Name</th><th>Roll Number</th><th>Scores</th><th>Average</th><th>Grade</th></tr></thead>
     <tbody id="students-body"></tbody>
   </table>
-
   <script>
-    const API_BASE = "http://127.0.0.1:3000";
+    const API_BASE = "";
     const form = document.getElementById("student-form");
     const scoreForm = document.getElementById("score-form");
     const message = document.getElementById("message");
@@ -70,13 +66,7 @@
     function studentRow(student) {
       const row = document.createElement("tr");
       row.id = `row-${student.rollNo}`;
-      for (const value of [
-        student.name,
-        student.rollNo,
-        student.scores.join(", "),
-        Number(student.average).toFixed(2),
-        student.grade
-      ]) {
+      for (const value of [student.name, student.rollNo, student.scores.join(", "), Number(student.average).toFixed(2), student.grade]) {
         const cell = document.createElement("td");
         cell.textContent = String(value);
         row.appendChild(cell);
@@ -96,16 +86,13 @@
       const rollNo = Number(document.getElementById("roll-input").value);
       const rawScores = document.getElementById("scores-input").value;
       const scores = rawScores.split(",").map(value => Number(value.trim()));
-
       if (!name) return showMessage("Student name is required", true);
       if (!Number.isInteger(rollNo) || rollNo <= 0) return showMessage("Enter a positive integer roll number", true);
       if (!rawScores.trim() || scores.length < 1 || scores.length > 6 || scores.some(value => !Number.isFinite(value) || value < 0 || value > 100))
         return showMessage("Enter between 1 and 6 scores from 0 to 100", true);
-
       try {
         const response = await fetch(`${API_BASE}/students`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
+          method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ name, rollNo, scores })
         });
         const data = await response.json();
@@ -125,8 +112,7 @@
       if (!Number.isFinite(score) || score < 0 || score > 100) return showMessage("Score must be from 0 to 100", true);
       try {
         const response = await fetch(`${API_BASE}/students/${rollNo}/scores`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
+          method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ score })
         });
         const data = await response.json();
@@ -136,7 +122,6 @@
         document.getElementById("score-value-input").value = "";
       } catch (error) { showMessage(error.message, true); }
     });
-
     loadStudents().catch(error => showMessage(error.message, true));
   </script>
 </body>
