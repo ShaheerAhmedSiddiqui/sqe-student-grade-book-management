@@ -8,11 +8,7 @@ class StudentPage {
   async open(url) {
     await this.driver.get(url);
     await this.driver.wait(until.elementLocated(By.id("student-form")), 5000);
-    await this.driver.wait(async () => {
-      const rows = await this.driver.findElements(By.css("#students-body tr"));
-      const message = await this.messageText();
-      return rows.length > 0 || message.length > 0;
-    }, 7000);
+    await this.driver.wait(() => this.driver.executeScript("return window.__initialLoadDone === true"), 7000);
   }
 
   async addStudent(name, rollNo, scores = [80, 90, 70]) {
