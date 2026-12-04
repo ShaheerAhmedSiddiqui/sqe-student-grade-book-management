@@ -13,8 +13,7 @@ let apiBaseUrl;
 
 beforeAll(async () => {
   const options = new chrome.Options();
-  const chromiumBinary = process.env.CHROME_BIN || (process.platform === "linux" ? "/usr/bin/chromium" : null);
-  if (chromiumBinary) options.setChromeBinaryPath(chromiumBinary);
+  if (process.env.CHROME_BIN) options.setChromeBinaryPath(process.env.CHROME_BIN);
   if (HEADLESS) options.addArguments("--headless=new", "--no-sandbox", "--disable-dev-shm-usage");
   options.addArguments("--window-size=1365,900");
   driver = await new Builder().forBrowser("chrome").setChromeOptions(options).build();
