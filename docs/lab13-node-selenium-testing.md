@@ -1,43 +1,44 @@
 # Lab 13 – Selenium-Based Automated UI Testing
 
 ## Objective
-Automate functional testing of the Student GradeBook browser interface with Selenium WebDriver, using the Page Object Model (POM) and explicit waits.
+Automate functional testing of the Student GradeBook interface using Selenium WebDriver and the Page Object Model.
 
 ## Technology mapping
-| Handout technology | Repository implementation |
+| Handout technology | Node.js implementation |
 |---|---|
-| Python Selenium | Selenium WebDriver for Node.js |
-| Flask UI server | Node.js built-in HTTP server |
-| pytest-style UI tests | Jest test suite |
-| `pages/student_page.py` | `pages/student_page.js` |
-| Python WebDriverWait | Selenium JavaScript `driver.wait()` / expected conditions |
-| Lab 12 REST API | Existing Node.js API in `src/gradebook/api-server.js` |
+| Python Selenium | Selenium WebDriver for JavaScript |
+| Flask UI server | Node.js HTTP UI server |
+| Python page object | `pages/student_page.js` |
+| pytest-style UI tests | Jest tests in `tests/ui/` |
+| WebDriverWait | Selenium JavaScript explicit waits |
+| Lab 12 backend API | Existing Node.js GradeBook API |
 
 ## Task 1 – Minimal front-end
-Created `src/webapp/templates/index.html` with student registration, score addition, visible feedback and a student table. The page calls the existing API using `fetch()` and updates the table asynchronously without reloading the page. It is served by `src/webapp/server.js`.
+Implemented a student registration and score form, validation feedback, and a student table in `src/webapp/templates/index.html`. The page uses `fetch()` to call the Lab 12 API. `src/webapp/server.js` serves the page and proxies API calls through the same origin. The table refreshes without a page reload.
 
 ## Task 2 – Page Object
-Created `pages/student_page.js`. The class wraps browser navigation, student creation, score addition, row text, average display, feedback and row counts. UI tests are expressed in user actions.
+Implemented `pages/student_page.js` with methods for opening the page, adding a student, adding a score, reading a student row, reading its displayed average, and reading visible messages.
 
 ## Task 3 – Explicit waits
-The Page Object uses explicit state/element waits for asynchronously updated content. The production API has not been modified to inject artificial latency. The five-run fixed-sleep comparison is documented as pending measurement in `docs/selenium-notes.md`; actual local outcomes must be added after running the experiment.
+The page object and UI journeys wait for rendered rows and updated averages using explicit waits. An optional score endpoint delay can be enabled for the experiment. The five-run comparison of explicit waits and fixed 0.2-second sleeps must be recorded from actual local runs in `docs/selenium-notes.md`; it is not reported as completed without that evidence.
 
 ## Task 4 – Critical user journeys
-The UI suite covers:
-1. Add a student and verify the new row.
+The Jest/Selenium suite contains four UI journeys:
+1. Add a student and verify the student row.
 2. Add a score and verify the displayed average changes.
-3. Submit an empty name and verify visible validation with no student created.
-4. Attempt a seventh score and verify the six-score limit message and unchanged row data.
+3. Submit an empty name and verify a visible error and no API request.
+4. Add six scores, attempt a seventh, and verify the limit message and unchanged student row.
 
-## Task 5 – Headless
-The Jest suite supports both headed and Chrome headless execution. Set `HEADLESS=1` for headless mode.
+## Task 5 – Headless execution
+Headless Chrome is enabled by default. The same four journeys can be run in headed mode by setting `HEADLESS=0`.
 
 ## Run
 ```bash
 npm install
 npm test
 npm run ui:test
+npm run ui:test:headed
 npm run ui:test:headless
 ```
 
-A working Chrome/Chromium installation is required for Selenium execution.
+Google Chrome or Chromium is required for Selenium execution. Execution results are recorded separately from implementation details.
