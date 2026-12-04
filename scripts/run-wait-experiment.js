@@ -23,8 +23,7 @@ async function closeServer(server) {
 
 async function main() {
   const options = new chrome.Options();
-  const binary = process.env.CHROME_BIN || (process.platform === "linux" ? "/usr/bin/chromium" : null);
-  if (binary) options.setChromeBinaryPath(binary);
+  if (process.env.CHROME_BIN) options.setChromeBinaryPath(process.env.CHROME_BIN);
   options.addArguments("--headless=new", "--no-sandbox", "--disable-dev-shm-usage", "--window-size=1365,900");
   const driver = await new Builder().forBrowser("chrome").setChromeOptions(options).build();
   const results = [];
