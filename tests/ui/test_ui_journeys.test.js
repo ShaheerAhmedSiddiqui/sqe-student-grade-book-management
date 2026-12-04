@@ -61,6 +61,7 @@ describe("Lab 13 - Selenium GradeBook UI journeys", () => {
   test("UJ-03 empty name shows validation and does not call the API", async () => {
     const requestCountBefore = uiServer.getApiRequestCount();
     await page.addStudent("", 9103, [80]);
+    await driver.wait(async () => /name is required/i.test(await page.messageText()), 5000);
     expect(await page.messageText()).toMatch(/name is required/i);
     expect(uiServer.getApiRequestCount()).toBe(requestCountBefore);
     expect(await page.studentCount()).toBe(0);
@@ -70,6 +71,7 @@ describe("Lab 13 - Selenium GradeBook UI journeys", () => {
     await page.addStudent("Six Score Student", 9104, [60, 70, 80, 90, 75, 85]);
     const originalRow = await page.studentRowText(9104);
     await page.addScore(9104, 95);
+    await driver.wait(async () => /more than 6 scores/i.test(await page.messageText()), 5000);
     expect(await page.messageText()).toMatch(/more than 6 scores/i);
     const updatedRow = await page.studentRowText(9104);
     expect(updatedRow).toBe(originalRow);
