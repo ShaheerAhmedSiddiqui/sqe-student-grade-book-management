@@ -1,14 +1,21 @@
 {
   "name": "sqe-student-grade-book-management",
   "version": "1.0.0",
-  "description": "Student GradeBook Management System - SQE Lab 12 API testing",
+  "description": "Student GradeBook Management System - SQE Lab 13 Selenium UI testing",
   "main": "src/gradebook/api-server.js",
   "scripts": {
     "test": "jest --runInBand",
-    "start": "node src/gradebook/api-server.js"
+    "test:unit": "jest --runInBand tests",
+    "ui:test": "jest --runInBand tests/ui",
+    "ui:test:headless": "node scripts/run-ui-tests.js headless",
+    "ui:test:headed": "node scripts/run-ui-tests.js headed",
+    "ui:wait-experiment": "node scripts/run-wait-experiment.js",
+    "start": "node src/gradebook/api-server.js",
+    "start:ui": "node src/webapp/server.js"
   },
   "devDependencies": {
     "ajv": "^8.17.1",
-    "jest": "^30.5.1"
+    "jest": "^30.5.1",
+    "selenium-webdriver": "4.39.0"
   }
 }
