@@ -12,7 +12,7 @@ class StudentPage {
   }
 
   async addStudent(name, rollNo, scores = [80, 90, 70]) {
-    await this.driver.findElement(By.id("name-input")).sendKeys(name);
+    if (name) await this.driver.findElement(By.id("name-input")).sendKeys(name);
     await this.driver.findElement(By.id("roll-input")).sendKeys(String(rollNo));
     const scoresInput = this.driver.findElement(By.id("scores-input"));
     await scoresInput.clear();
